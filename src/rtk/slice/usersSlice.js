@@ -43,43 +43,7 @@ export const deleteUserById = createAsyncThunk("deleteUserById", async (id) => {
     return response.data;
 })
 
-// export const updateUser = createAsyncThunk("user/updateUser", async ({id,updateUser}) => {
-//     console.log(id,updateUser)
-//     const response = await axios.put(`http://localhost:8080/users/update/${id}`,updateUser)
-//     return response.data;
-// })
 
-// export const updateUserApiCall = createAsyncThunk("user/Update", async ({id,user},{rejectWithValue}) =>{
-//     console.log(id,user)
-//     try {
-//         const response = await fetch(`http://localhost:8080/users/update/${id}`,{
-//             method : "PUT",
-//             headers: {
-//                 "Content-Type" : "application/json"
-//             },
-//             body: JSON.stringify(user)
-//         });
-//         if (!response.ok) {
-//             throw new Error("Failed to update user");
-//         }
-//         return response.json();
-//     } catch (error) {
-//         return new  rejectWithValue(error.message)
-//     }
-// })
-
-// export const updateUser = createAsyncThunk(
-//     'users/updateUser',
-//     async ({ id, userData }) => {
-//       try {
-//         const response = await axios.put(`/api/users/${id}`, userData);
-//         return response.data;  // Return the updated user data
-//       } catch (error) {
-//         console.error('Error updating user:', error);
-//         throw error; // This will trigger the rejected case in extraReducers
-//       }
-//     }
-//   );
 
 const usersSlice = createSlice({
     name: "usersrtk",
@@ -137,17 +101,6 @@ const usersSlice = createSlice({
         .addCase(deleteUserById.rejected, (state,action) => {
             state.errorMsg = action.error.message
         })
-        // .addCase(updateUser.pending,(state) => {
-        //     state.loading = true
-        // })
-        // .addCase(updateUser.fulfilled,(state,action) => {
-        //     state.loading = false
-        //     state.users = state.users.map(user => user.id === action.payload.id ? action.payload : user)
-        // })
-        // .addCase(updateUser.rejected, (state,action) => {
-        //     state.loading = false
-        //     state.errorMsg = action.error.message
-        // })
     }
 })
 export default usersSlice.reducer;

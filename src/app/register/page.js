@@ -47,7 +47,7 @@ const CreateUser = () => {
     return (
         <div>
             {/* <h1 className="bg-dark bg-gradient p-2 text-white">This is create user component</h1> */}
-            {/* {JSON.stringify(user)} */}
+            
             <div className="container mt-3">
                 <div className="row">
                     <div className="col-md-4 animate__animated animate__jello m-auto mt-2">
